@@ -7,7 +7,7 @@
 import os
 import subprocess
 
-GODOT_API_VERSION = "4.7"
+GODOT_API_VERSION = "4.8"
 ADDON_BIN = "#../addons/godot_julia/bin"
 
 env = SConscript("godot-cpp/SConstruct", {"api_version": GODOT_API_VERSION})

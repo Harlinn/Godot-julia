@@ -21,7 +21,7 @@ Ship Julia support as a GDExtension built with `godot-cpp` that registers a `Scr
 ## Consequences
 
 - Users install an addon instead of a special editor build. This improves on C# (row 1.2).
-- We depend on the stability of the GDExtension API. We target `api_version=4.7` (`compatibility_minimum = "4.7"`).
+- We depend on the stability of the GDExtension API. We target `api_version=4.8` (`compatibility_minimum = "4.8"`).
 - The extension library is marked `reloadable = false`, because the embedded Julia runtime cannot be unloaded. Script hot reload (phase 11) works inside the runtime and does not rely on reloading the library.
 
 ### Module-only capabilities to watch

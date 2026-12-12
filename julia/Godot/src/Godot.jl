@@ -9,10 +9,10 @@ Julia scripting support for the Godot engine (analog of `GodotSharp`).
 module Godot
 
 "Godot version whose `extension_api.json` this package targets; must match the repository's `GODOT_VERSION`."
-const GODOT_VERSION = v"4.7.2"
+const GODOT_VERSION = v"4.8.0"
 
 "Minimum Godot API version required at runtime (matches `compatibility_minimum` in the `.gdextension`)."
-const GODOT_API_VERSION = v"4.7"
+const GODOT_API_VERSION = v"4.8"
 
 # Extended (not shadowed) so `using LinearAlgebra` and `using Godot` work together.
 import LinearAlgebra: dot, cross, norm, normalize, det

@@ -34,7 +34,7 @@ parity matrix for row-by-row status.
 
 | Tool | Version | Notes |
 |------|---------|-------|
-| Godot | see [GODOT_VERSION](GODOT_VERSION) (4.7.2-stable) | Standard (non-.NET) editor |
+| Godot | see [GODOT_VERSION](GODOT_VERSION) (4.8-stable) | Standard (non-.NET) editor |
 | Julia | ≥ 1.12 | `julia` on `PATH` or `JULIA_DIR` set to the install root |
 | Python + SCons | Python ≥ 3.8, SCons ≥ 4.0 | `pip install scons` |
 | C++ toolchain | as for Godot | Windows: Visual Studio 2022 "Desktop development with C++" (or MinGW); Linux: GCC/Clang; macOS: Xcode CLT |
@@ -42,11 +42,11 @@ parity matrix for row-by-row status.
 ## Getting the sources
 
 ```sh
-git clone --recursive https://github.com/Harlinn/Godot-julia.git
+git clone https://github.com/Harlinn/Godot-julia.git
 cd Godot-julia
-# or, in an existing clone:
-git submodule update --init --recursive
 ```
+
+The `native/godot-cpp` source tree is vendored in the repository.
 
 ## Building the native host
 
@@ -58,7 +58,10 @@ scons -C native target=template_release  # release exports
 #          dev_fallbacks=no (distributed builds) asan=yes (AddressSanitizer, GCC/Clang)
 ```
 
-Libraries go into `addons/godot_julia/bin/`.
+Libraries go into `addons/godot_julia/bin/`. Select Windows MSVC (default), clang-cl (`use_llvm=yes`),
+Windows GCC/MinGW (`use_mingw=yes` with its tools on `PATH`), or Linux GCC (default) / Clang (`use_llvm=yes`).
+Build each configuration in a clean checkout when switching compilers; the output names are shared.
+The CI native-toolchain matrix builds editor and export targets for all five combinations.
 
 ## Fetching the engine API
 
@@ -68,7 +71,8 @@ julia scripts/fetch_api.jl [path/to/godot]   # or set GODOT
 
 This writes `extension_api.json` (with class docs) and `gdextension_interface.json` 
 to `native/api/`. If no Godot binary is found, the script falls back to the 
-copies bundled with godot-cpp, which do not include class docs.
+copies bundled with godot-cpp, which do not include class docs. Binding generation
+refreshes an API dump from an older release and requires it to match `GODOT_VERSION`.
 
 To get typed bindings for classes registered by other GDExtensions (as C# does), 
 dump from a project that loads them and regenerate: `julia scripts/fetch_api.jl --project=path/to/project`. 
@@ -299,7 +303,7 @@ The other `julia/runtime/*` project settings control the thread count, optimizat
 ## Repository layout
 
 ```
-native/                 C++ GDExtension host (SCons, godot-cpp submodule)
+native/                 C++ GDExtension host (SCons, vendored godot-cpp)
 julia/Godot/            User-facing Julia package
 julia/GodotEditor/      Editor-only API package, loaded only in the editor (ADR 0004)
 julia/GodotBindgen/     Bindings generator

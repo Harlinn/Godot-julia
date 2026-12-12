@@ -69,8 +69,9 @@ ts = @testset EngineTestSet "bindings" begin
     @testset "singletons and static methods" begin
         info = get_version_info(Engine)
         @test info isa GDDictionary
-        @test info["major"] == 4
-        @test info["minor"] == 7
+        @test info["major"] == Godot.GODOT_VERSION.major
+        @test info["minor"] == Godot.GODOT_VERSION.minor
+        @test info["patch"] == Godot.GODOT_VERSION.patch
         @test haskey(info, "string")
         @test singleton(Engine).time_scale ≈ 1.0
         @test get_name(OS) == (Sys.iswindows() ? "Windows" : Sys.isapple() ? "macOS" : "Linux")

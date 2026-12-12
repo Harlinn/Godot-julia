@@ -22,7 +22,7 @@ function editor_archive()
 end
 
 function sums()
-    file = joinpath(DIR, "SHA512-SUMS.txt")
+    file = joinpath(DIR, "SHA512-SUMS-$(TAG).txt")
     isfile(file) || Downloads.download(BASE_URL * "SHA512-SUMS.txt", file)
     return Dict(last(split(l)) => first(split(l)) for l in eachline(file) if !isempty(strip(l)))
 end

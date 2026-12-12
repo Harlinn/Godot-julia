@@ -13,7 +13,7 @@ const FIXTURE_CLASSES = ["Object", "RefCounted", "Resource", "Node", "CanvasItem
 
 "A trimmed extension_api.json: a handful of classes, one singleton, two utility functions."
 function trimmed_api()
-    api = JSON.parsefile(joinpath(BUNDLED, "extension_api-4-7.json"); dicttype = Dict{String, Any})
+    api = JSON.parsefile(joinpath(BUNDLED, "extension_api-4-8.json"); dicttype = Dict{String, Any})
     api["classes"] = filter(c -> c["name"] in FIXTURE_CLASSES, api["classes"])
     api["singletons"] = filter(s -> s["name"] == "Engine", api["singletons"])
     api["utility_functions"] = filter(f -> f["name"] in ("sin", "print"), api["utility_functions"])
@@ -63,7 +63,7 @@ end
         @test bbcode_to_markdown("a[lb]0[rb]") == "a[0]"
     end
 
-    if isfile(joinpath(BUNDLED, "extension_api-4-7.json"))
+    if isfile(joinpath(BUNDLED, "extension_api-4-8.json"))
         @testset "merging extension classes from a project dump" begin
             core = Dict{String, Any}("classes" => Any[Dict("name" => "Node", "api_type" => "core")], "singletons" => Any[])
             project = Dict{String, Any}(
@@ -202,7 +202,7 @@ end
         end
 
         @testset "every builtin math method has a golden case" begin
-            full = JSON.parsefile(joinpath(BUNDLED, "extension_api-4-7.json"); dicttype = Dict{String, Any})
+            full = JSON.parsefile(joinpath(BUNDLED, "extension_api-4-8.json"); dicttype = Dict{String, Any})
             cases = readlines(joinpath(GodotBindgen.REPO_ROOT, "julia", "Godot", "test", "fixtures", "math_cases.txt"))
             missing_cases = String[]
             for b in full["builtin_classes"]
@@ -220,7 +220,7 @@ end
             mktempdir() do dir
                 apidir = joinpath(dir, "api")
                 mkpath(apidir)
-                cp(joinpath(BUNDLED, "extension_api-4-7.json"), joinpath(apidir, "extension_api.json"))
+                cp(joinpath(BUNDLED, "extension_api-4-8.json"), joinpath(apidir, "extension_api.json"))
                 cp(joinpath(BUNDLED, "gdextension_interface.json"), joinpath(apidir, "gdextension_interface.json"))
                 out = joinpath(dir, "generated")
                 editor_out = joinpath(dir, "editor")

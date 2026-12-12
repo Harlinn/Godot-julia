@@ -9,8 +9,8 @@
 
 ## Decision
 
-- Use SCons. `native/SConstruct` calls `godot-cpp/SConstruct` with `api_version = "4.7"`.
-- Pin `native/godot-cpp` to `10.0.0-stable` as a git submodule. godot-cpp is now versioned independently of Godot.
+- Use SCons. `native/SConstruct` calls `godot-cpp/SConstruct` with `api_version = "4.8"`.
+- The vendored `native/godot-cpp` API snapshot for 4.8 is updated from godot-cpp commit `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`; godot-cpp is versioned independently of Godot.
 - Write build outputs straight into `addons/godot_julia/bin/` using godot-cpp's suffix convention, so the `.gdextension` file can list them without a copy step.
 - Find the Julia installation from `julia_dir=`, then `JULIA_DIR`, then `julia` on `PATH`. Use it only for headers (see ADR 0002).
 
