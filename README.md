@@ -7,6 +7,24 @@ in [docs/csharp-parity-matrix.md](docs/csharp-parity-matrix.md).
 It is a GDExtension, so it works with the official Godot editor and 
 export templates. You do not need a special build. See [ADR 0000](docs/adr/0000-gdextension-vs-module.md).
 
+## Why?
+
+What happens when you bring Julia's expressive, high-performance computing to
+Godot's approachable, open-source game engine? You get an opportunity to build
+games, simulations and interactive visualizations with the same language you
+might use to explore an idea in the first place.
+
+I started Godot-julia as an experiment in building a real, usable and performant
+solution with AI. Not a throwaway example, but a project ambitious enough to
+challenge what I could create with AI: integrating two substantial ecosystems,
+navigating their constraints and working toward the experience Godot developers
+expect from a first-class scripting language.
+
+AI helped create this project, but the result still has to stand on its own.
+That's why the goal is explicit, the architecture is documented, and progress
+is tracked against Godot's C# support. Explore the demos, try it out, and see
+what you can create with Julia and Godot together.
+
 ## Status
 
 Phases 01–16 are complete: the native host embeds Julia; the `Godot` 

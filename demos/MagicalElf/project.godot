@@ -1,0 +1,24 @@
+; Magical Elf: a Godot 4.8 Trail3D showcase written in Julia.
+
+config_version=5
+
+[application]
+
+config/name="Magical Elf - Trail3D"
+config/description="A dancing elf and a trio of Trail3D spells."
+run/main_scene="res://MagicalElf.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

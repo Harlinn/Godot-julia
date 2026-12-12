@@ -33,6 +33,8 @@ func _ready() -> void:
 		await pong()
 	elif demo.begins_with("Squash"):
 		await squash()
+	elif demo.begins_with("Magical Elf"):
+		await magical_elf()
 	else:
 		failures.append("no driver for " + demo)
 	if failures.is_empty():
@@ -70,6 +72,51 @@ func squash() -> void:
 	var before := main.get_child_count()
 	await wait_seconds(3.0)
 	check(main.get_child_count() > before, "mobs spawned")
+
+
+func magical_elf() -> void:
+	var main := get_tree().current_scene
+	var fire: Trail3D = main.get_node("Fireball/Trail")
+	var rocket: Trail3D = main.get_node("Rocket/Trail")
+	var magic: Trail3D = main.get_node("MagicA/Trail")
+	var magic_b: Trail3D = main.get_node("MagicB/Trail")
+	var dancer: Node3D = main.get_node("Dancer")
+	var start := dancer.position
+	var fire_start := fire.global_position
+	var rocket_start := rocket.global_position
+	var magic_start := magic.global_position
+	await wait_seconds(1.0)
+	check(dancer.position != start, "elf dances")
+	check(fire.global_position != fire_start and rocket.global_position != rocket_start and magic.global_position != magic_start,
+			"all spell heads move")
+	# Trail3D creates sections on frame_pre_draw, which Godot's headless renderer does not emit.
+	var rendered := DisplayServer.get_name() != "headless"
+	if OS.get_environment("GDJL_DEMO_RENDERED") == "true":
+		check(rendered, "graphical display is available")
+	if rendered:
+		check(fire.get_current_length() > 0.1, "fireball creates a Trail3D")
+		check(rocket.get_current_length() > 0.1, "rocket creates a Trail3D")
+		check(magic.get_current_length() > 0.1 and magic_b.get_current_length() > 0.1, "both twirls create a Trail3D")
+		var screenshot := OS.get_environment("GDJL_DEMO_SCREENSHOT")
+		if not screenshot.is_empty():
+			check(get_viewport().get_texture().get_image().save_png(screenshot) == OK, "save screenshot")
+	main.get_node("Overlay/Controls/Fire").pressed.emit()
+	check(fire.emitting and not rocket.emitting and not magic.emitting and not magic_b.emitting, "fire selection")
+	main.get_node("Overlay/Controls/Rocket").pressed.emit()
+	check(not fire.emitting and rocket.emitting and not magic.emitting, "rocket selection")
+	main.get_node("Overlay/Controls/Magic").pressed.emit()
+	check(not fire.emitting and not rocket.emitting and magic.emitting and magic_b.emitting, "magic selection")
+	main.get_node("Overlay/Controls/All").pressed.emit()
+	check(fire.emitting and rocket.emitting and magic.emitting and magic_b.emitting, "all spells selection")
+	main.get_node("Overlay/Controls/Pause").pressed.emit()
+	var paused_at := dancer.position
+	await wait_seconds(0.2)
+	check(dancer.position == paused_at, "pause stops the dance")
+	main.get_node("Overlay/Controls/Reset").pressed.emit()
+	check(fire.get_current_length() == 0.0, "clear removes trail sections")
+	main.get_node("Overlay/Controls/Pause").pressed.emit()
+	await wait_seconds(0.2)
+	check(dancer.position != paused_at, "resume continues the dance")
 
 
 func multiplayer_pong() -> void:

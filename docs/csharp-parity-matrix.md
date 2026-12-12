@@ -160,4 +160,4 @@ Last audited (phase 17) against Godot 4.7.2-stable: `modules/mono` (GodotSharp, 
 | # | C#/.NET capability | Julia equivalent | Phase | Status |
 |---|--------------------|------------------|-------|--------|
 | 11.1 | Docs: basics, features, API differences, signals, exports, global classes, variant, collections, style guide | Equivalent Julia pages | 16 | DONE (`docs/user/`: one page per C# page plus async, debugging, export, a C# cheat sheet and performance tips; every Julia block runs headlessly via `scripts/doctest_docs.jl`) |
-| 11.2 | Official C# demo projects | Julia ports of the same demos | 16 | DONE (`demos/`: Dodge the Creeps, Pong, Squash the Creeps, Multiplayer Pong ported from `godot-demo-projects/mono` via `scripts/port_csharp_demo.jl`, plus a Julia editor-plugin demo; each driven headlessly by `demos/run.jl`) |
+| 11.2 | Official C# demo projects | Julia ports of the same demos | 16 | DONE (`demos/`: Dodge the Creeps, Pong, Squash the Creeps, Multiplayer Pong ported from `godot-demo-projects/mono` via `scripts/port_csharp_demo.jl`, plus a Julia editor-plugin demo and the Godot 4.8 Trail3D MagicalElf showcase; driven by `demos/run.jl`) |

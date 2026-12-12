@@ -1,0 +1,277 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://MagicalElf.jl" id="script"]
+[ext_resource type="Texture2D" path="res://assets/elf.svg" id="elf"]
+[ext_resource type="Texture2D" path="res://assets/fire_01.png" id="fire"]
+[ext_resource type="Texture2D" path="res://assets/flare_01.png" id="flare"]
+[ext_resource type="Texture2D" path="res://assets/star_04.png" id="star"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.026, 0.021, 0.08, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.45, 0.35, 0.64, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color = Color(0.075, 0.049, 0.15, 1)
+metallic = 0.5
+roughness = 0.32
+
+[sub_resource type="CylinderMesh" id="floor"]
+material = SubResource("floor_mat")
+top_radius = 4.8
+bottom_radius = 4.8
+height = 0.12
+radial_segments = 96
+
+[sub_resource type="StandardMaterial3D" id="ring_mat"]
+shading_mode = 0
+albedo_color = Color(0.45, 0.92, 0.91, 1)
+emission_enabled = true
+emission = Color(0.2, 0.8, 0.8, 1)
+
+[sub_resource type="TorusMesh" id="ring"]
+material = SubResource("ring_mat")
+inner_radius = 3.12
+outer_radius = 3.16
+rings = 96
+ring_segments = 8
+
+[sub_resource type="Gradient" id="fire_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.88, 0.32, 1, 1, 0.19, 0.03, 0.8, 0.4, 0.01, 0.12, 0)
+
+[sub_resource type="Gradient" id="rocket_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.98, 0.65, 1, 1, 0.45, 0.18, 0.8, 0.65, 0.18, 0.8, 0)
+
+[sub_resource type="Gradient" id="magic_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.82, 1, 1, 1, 0.31, 0.9, 0.95, 0.8, 0.64, 0.2, 0.95, 0)
+
+[sub_resource type="Gradient" id="magic_gradient_b"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.89, 1, 1, 0.91, 0.45, 0.95, 0.8, 0.31, 0.37, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="rocket_mat"]
+albedo_color = Color(0.85, 0.83, 0.98, 1)
+metallic = 0.65
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="rocket_mesh"]
+material = SubResource("rocket_mat")
+top_radius = 0.02
+bottom_radius = 0.15
+height = 0.6
+radial_segments = 16
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.041, 0.032, 0.095, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.36, 0.65, 0.65)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="MagicalElf" type="Node3D"]
+script = ExtResource("script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 3.2, 13)
+rotation = Vector3(-0.09, 0, 0)
+current = true
+fov = 43.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.5, -0.3)
+light_color = Color(0.77, 0.72, 1, 1)
+light_energy = 1.5
+
+[node name="Stage" type="MeshInstance3D" parent="."]
+mesh = SubResource("floor")
+
+[node name="StageRing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("ring")
+
+[node name="InnerRing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.09, 0)
+scale = Vector3(0.72, 1, 0.72)
+mesh = SubResource("ring")
+
+[node name="Dancer" type="Node3D" parent="."]
+position = Vector3(0, 2.43, 0)
+
+[node name="Illustration" type="Sprite3D" parent="Dancer"]
+texture = ExtResource("elf")
+pixel_size = 0.005
+shaded = false
+texture_filter = 1
+
+[node name="Fireball" type="Node3D" parent="."]
+position = Vector3(-3.1, 3.2, 0)
+
+[node name="Trail" type="Trail3D" parent="Fireball"]
+width = 0.42
+lifetime = 1.3
+min_section_length = 0.035
+color_gradient = SubResource("fire_gradient")
+
+[node name="Glow" type="Sprite3D" parent="Fireball"]
+texture = ExtResource("fire")
+pixel_size = 0.0016
+modulate = Color(1, 0.75, 0.45, 1)
+shaded = false
+billboard = 1
+
+[node name="Rocket" type="Node3D" parent="."]
+position = Vector3(3, 2.4, 0)
+
+[node name="Trail" type="Trail3D" parent="Rocket"]
+width = 0.27
+lifetime = 1.8
+min_section_length = 0.04
+color_gradient = SubResource("rocket_gradient")
+
+[node name="Body" type="MeshInstance3D" parent="Rocket"]
+mesh = SubResource("rocket_mesh")
+
+[node name="Glow" type="Sprite3D" parent="Rocket"]
+position = Vector3(0, -0.32, 0)
+texture = ExtResource("flare")
+pixel_size = 0.0009
+modulate = Color(1, 0.75, 0.45, 1)
+shaded = false
+billboard = 1
+
+[node name="MagicA" type="Node3D" parent="."]
+position = Vector3(1.6, 2.1, 0)
+
+[node name="Trail" type="Trail3D" parent="MagicA"]
+width = 0.14
+lifetime = 2.0
+min_section_length = 0.025
+color_gradient = SubResource("magic_gradient")
+
+[node name="Star" type="Sprite3D" parent="MagicA"]
+texture = ExtResource("star")
+pixel_size = 0.0007
+modulate = Color(0.55, 1, 1, 1)
+shaded = false
+billboard = 1
+
+[node name="MagicB" type="Node3D" parent="."]
+position = Vector3(-1.85, 2.5, 0)
+
+[node name="Trail" type="Trail3D" parent="MagicB"]
+width = 0.12
+lifetime = 2.0
+min_section_length = 0.025
+color_gradient = SubResource("magic_gradient_b")
+
+[node name="Star" type="Sprite3D" parent="MagicB"]
+texture = ExtResource("star")
+pixel_size = 0.0007
+modulate = Color(1, 0.64, 0.95, 1)
+shaded = false
+billboard = 1
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Header" type="PanelContainer" parent="Overlay"]
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 382.0
+offset_bottom = 138.0
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Heading" type="VBoxContainer" parent="Overlay/Header"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Eyebrow" type="Label" parent="Overlay/Header/Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.9, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "   GODOT 4.8  /  JULIA"
+
+[node name="Title" type="Label" parent="Overlay/Header/Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.98, 1)
+theme_override_font_sizes/font_size = 30
+text = "  MAGICAL ELF"
+
+[node name="Subtitle" type="Label" parent="Overlay/Header/Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.64, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+text = "   A little dance in trails of light"
+
+[node name="Mode" type="Label" parent="Overlay"]
+offset_left = 950.0
+offset_top = 40.0
+offset_right = 1245.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.72, 0.96, 0.93, 1)
+theme_override_font_sizes/font_size = 18
+text = "ALL SPELLS"
+horizontal_alignment = 2
+
+[node name="Controls" type="HBoxContainer" parent="Overlay"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -76.0
+offset_right = -28.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="All" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "ALL SPELLS"
+
+[node name="Fire" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "FIREBALL"
+
+[node name="Rocket" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "ROCKET"
+
+[node name="Magic" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "TWIRLS"
+
+[node name="Pause" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "PAUSE"
+
+[node name="Reset" type="Button" parent="Overlay/Controls"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "CLEAR"
+
+[connection signal="pressed" from="Overlay/Controls/All" to="." method="show_all"]
+[connection signal="pressed" from="Overlay/Controls/Fire" to="." method="show_fire"]
+[connection signal="pressed" from="Overlay/Controls/Rocket" to="." method="show_rocket"]
+[connection signal="pressed" from="Overlay/Controls/Magic" to="." method="show_magic"]
+[connection signal="pressed" from="Overlay/Controls/Pause" to="." method="toggle_pause"]
+[connection signal="pressed" from="Overlay/Controls/Reset" to="." method="reset_trails"]

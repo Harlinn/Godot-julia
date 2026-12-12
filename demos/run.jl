@@ -4,6 +4,7 @@
 
 # Runs every demo headlessly and fails on Godot errors, script errors or leaks.
 # Usage: julia demos/run.jl [demo...]   (Godot from GODOT, .tools/godot/, or PATH; native editor library built)
+# Set GDJL_DEMO_RENDERED=true to run games with a display for render-dependent checks.
 # Games are played by demos/driver.gd, injected as an autoload through override.cfg (removed afterwards); it must
 # print GDJL_DEMO_OK. multiplayer_pong runs a host and a client process that connect over ENet on localhost.
 # editor_plugin runs in the headless editor with demos/editor_driver.gd added as a second plugin, which presses the
@@ -83,7 +84,8 @@ function check_demo(godot, dir)
             roles = name == "multiplayer_pong" ? ["host", "client"] : ["play"]
             handles = map(roles) do role
                 role == "client" && sleep(3)   # let the host start listening
-                start_godot(godot, ["--headless", "--verbose", "--path", dir, "--", role], joinpath(logdir, "gdjl_demo_$role.log"))
+                display = get(ENV, "GDJL_DEMO_RENDERED", "false") == "true" ? String[] : ["--headless"]
+                start_godot(godot, [display..., "--verbose", "--path", dir, "--", role], joinpath(logdir, "gdjl_demo_$role.log"))
             end
             for (role, h) in zip(roles, handles)
                 code, out = finish(h)
