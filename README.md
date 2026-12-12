@@ -344,9 +344,9 @@ scripts/                Developer tooling (test_all, fetch_godot, check_parity_t
 
 ## Continuous integration and releases
 
-`.github/workflows/ci.yml` builds the editor and export libraries with MSVC, clang-cl and GCC on Windows, and GCC and Clang on Ubuntu. It runs single-precision Julia unit tests on Windows and Ubuntu with Julia 1 (current stable) and 1.12, plus Windows integration and documentation tests and Windows export tests with Julia 1. The parity and license checks also run in CI. SCons objects (`SCONS_CACHE`) and the Julia depot are cached.
+`.github/workflows/ci.yml` builds the editor and export libraries with MSVC, clang-cl and GCC on Windows, and GCC and Clang on Ubuntu. It also runs the parity-test check.
 
-The macOS and double-precision jobs, Linux integration, documentation and export tests, demos, AddressSanitizer, and benchmarks are excluded pending fixes to their CI failures or timeouts. They remain available for local investigation; a passing reduced CI does not verify them.
+The Windows and Ubuntu Julia test matrix was removed after all four jobs failed the generated-documentation test. Unit, integration, documentation, export, demo and license checks are therefore not run by CI. The macOS and double-precision jobs, AddressSanitizer and benchmarks also remain excluded pending fixes. These checks are available locally; passing CI does not verify them.
 
 `.github/workflows/release.yml` runs on a `vX.Y.Z` tag that matches `julia/Godot/Project.toml`. It builds the editor, debug and release libraries for every platform, packages the addon with `scripts/package_addon.jl`, attaches the zip to a GitHub release, and asks JuliaRegistrator (the GitHub app must be installed on the repository) to register the `Godot` package (`subdir=julia/Godot`).
 
