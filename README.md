@@ -27,6 +27,12 @@ what you can create with Julia and Godot together.
 
 ## Status
 
+It works. I've used it on Windows, and I've built and executed the tests on Linux (Ubuntu). 
+
+On Windows I've used MSVC, clang-cl and MinGW. On Linux I've used GCC and Clang. 
+The CI builds the editor and export libraries for all five combinations. macOS
+and double-precision CI jobs have been removed pending fixes.
+
 Phases 01–16 are complete: the native host embeds Julia; the `Godot` 
 package exposes the full generated engine API, builtin math, Variant 
 and collections, and the object model; `.jl` files are Godot scripts 
@@ -41,10 +47,10 @@ debugger, plus `Godot.@breakpoint` and a debug REPL (see
 [docs/debugging.md](docs/debugging.md)); and desktop exports ship the 
 Julia runtime with the scripts compiled into a system image (see 
 [docs/export.md](docs/export.md)). Phase 15's test tooling (one-command runner, 
-in-engine `Test` runner, parity-test check, leak checks, benchmarks) 
-passes locally; its CI and release workflows have not run on GitHub yet. 
-Phase 16 adds the user guide ([docs/user/](docs/user/README.md), one 
-page per C# documentation page, with every example run by the doc tests) and 
+in-engine `Test` runner, parity-test check, leak checks, benchmarks)
+passes locally; several GitHub CI checks failed and are excluded pending fixes.
+The release workflow has not yet been verified. Phase 16 adds the user guide
+([docs/user/](docs/user/README.md), one page per C# documentation page, with every example run by the doc tests) and
 Julia ports of the official C# demos ([demos/](demos/README.md)). See the 
 parity matrix for row-by-row status.
 
@@ -254,7 +260,7 @@ The editor tools ([ADR 0012](docs/adr/0012-editor-integration.md)) mirror C#'s G
 
 ## Running the tests
 
-Everything CI runs, with one command (needs Julia, SCons + a C++ toolchain, and 
+Run the full local suite, including checks currently excluded from CI, with one command (needs Julia, SCons + a C++ toolchain, and
 a Godot editor binary; `julia scripts/fetch_godot.jl [--templates]` downloads the pinned one into `.tools/godot/`):
 
 ```sh
@@ -338,7 +344,9 @@ scripts/                Developer tooling (test_all, fetch_godot, check_parity_t
 
 ## Continuous integration and releases
 
-`.github/workflows/ci.yml` runs `scripts/test_all.jl` on Windows, Ubuntu and macOS with Julia 1 (current stable) and 1.12, including the export tests (Julia 1 entries), plus a double-precision job on Ubuntu that builds the Godot editor from source. It also runs the parity-test check, informational benchmarks, and an optional AddressSanitizer job. SCons objects (`SCONS_CACHE`) and the Julia depot are cached.
+`.github/workflows/ci.yml` builds the editor and export libraries with MSVC, clang-cl and GCC on Windows, and GCC and Clang on Ubuntu. It runs single-precision Julia unit tests on Windows and Ubuntu with Julia 1 (current stable) and 1.12, plus Windows integration and documentation tests and Windows export tests with Julia 1. The parity and license checks also run in CI. SCons objects (`SCONS_CACHE`) and the Julia depot are cached.
+
+The macOS and double-precision jobs, Linux integration, documentation and export tests, demos, AddressSanitizer, and benchmarks are excluded pending fixes to their CI failures or timeouts. They remain available for local investigation; a passing reduced CI does not verify them.
 
 `.github/workflows/release.yml` runs on a `vX.Y.Z` tag that matches `julia/Godot/Project.toml`. It builds the editor, debug and release libraries for every platform, packages the addon with `scripts/package_addon.jl`, attaches the zip to a GitHub release, and asks JuliaRegistrator (the GitHub app must be installed on the repository) to register the `Godot` package (`subdir=julia/Godot`).
 

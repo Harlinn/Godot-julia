@@ -2,7 +2,7 @@
 # Copyright 2026 Espen Harlinn
 # SPDX-License-Identifier: Apache-2.0
 
-# Runs the whole test suite locally (what CI runs). Usage, from the repository root:
+# Runs the full local test suite, including checks currently excluded from CI. Usage, from the repository root:
 #   julia scripts/test_all.jl [--no-build] [--precision=single|double] [--exports] [--benchmarks] [--no-leaks]
 # Steps: build native/ (editor target; plus templates with --exports), generate bindings, Julia unit tests of every
 # package, the parity-test check, headless integration tests with leak checks, doc tests, demos, then optionally export
