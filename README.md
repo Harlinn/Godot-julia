@@ -27,7 +27,7 @@ what you can create with Julia and Godot together.
 
 ## Status
 
-It works. I've used it on Windows, and I've built and executed the tests on Linux (Ubuntu). 
+It works. I've used it on both Windows and Linux (WSL2 with Ubuntu). 
 
 On Windows I've used MSVC, clang-cl and MinGW. On Linux I've used GCC and Clang. 
 The CI builds the editor and export libraries for all five combinations. macOS
